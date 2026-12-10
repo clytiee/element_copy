@@ -19,6 +19,14 @@ async function initContextMenu() {
   });
 
   chrome.contextMenus.create({
+    id: "mode-markdown",
+    title: "🧾 Markdown 模式",
+    type: "radio",
+    checked: copyMode === "markdown",
+    contexts: ["action"]
+  });
+
+  chrome.contextMenus.create({
     id:"sep1",
     type:"separator",
     contexts:["action"]
@@ -40,6 +48,9 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
   }else if(info.menuItemId === "mode-plain"){
     cfg.copyMode = "plain";
     await chrome.storage.local.set({copyMode:"plain"});
+  }else if(info.menuItemId === "mode-markdown"){
+    cfg.copyMode = "markdown";
+    await chrome.storage.local.set({copyMode:"markdown"});
   }else if(info.menuItemId === "toggle-continuous"){
     cfg.continuousCopy = !cfg.continuousCopy;
     await chrome.storage.local.set({continuousCopy: cfg.continuousCopy});
